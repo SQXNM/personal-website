@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🎂 生日快乐 🎉</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  :root {
+    --primary: #ff6b9d;
+    --secondary: #c44569;
+    --gold: #f9ca24;
+    --bg-dark: #1a1a2e;
+    --bg-mid: #16213e;
+    --text: #eee;
+  }
+
+  body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ===== 粒子背景 ===== */
+  #particles {
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ===== 导航 ===== */
+  nav {
+    position: fixed; top:0; width:100%; z-index:100;
+    background: rgba(26,26,46,0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,107,157,0.2);
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 10px 20px;
+  }
+  .nav-brand { font-size:1.3rem; font-weight:bold; color:var(--primary); }
+  .nav-links { display:flex; gap:15px; }
+  .nav-links a {
+    color:var(--text); text-decoration:none; font-size:.85rem;
+    padding:5px 10px; border-radius:20px; transition:.3s;
+  }
+  .nav-links a:hover { background:rgba(255,107,157,0.2); }
+  .hamburger { display:none; font-size:1.5rem; cursor:pointer; background:none; border:none; color:var(--text); }
+
+  /* ===== Hero 区域 ===== */
+  .hero {
+    position: relative; z-index:1;
+    min-height: 100vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center;
+    padding: 80px 20px 40px;
+    background: radial-gradient(ellipse at center, rgba(196,69,105,0.15) 0%, transparent 70%);
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    background: linear-gradient(135deg, var(--gold), var(--primary), var(--secondary));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; animation: titlePulse 2s ease-in-out infinite;
+    line-height:1.2;
+  }
+  @keyframes titlePulse {
+    0%,100% { filter: brightness(1); }
+    50% { filter: brightness(1.3); }
+  }
+  .hero .subtitle {
+    font-size: clamp(1rem, 3vw, 1.5rem); margin-top:15px;
+    color: rgba(255,255,255,0.7); animation: fadeUp 1s .3s both;
+  }
+  .hero .cake-emoji { font-size: clamp(4rem, 15vw, 8rem); margin:20px 0; animation: bounce 2s infinite; }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+  .scroll-hint {
+    margin-top:40px; animation: scrollBounce 2s infinite; font-size:1.5rem;
+  }
+  @keyframes scrollBounce {
+    0%,100% { transform:translateY(0);opacity:1; }
+    50% { transform:translateY(10px);opacity:.5; }
+  }
+
+  /* ===== 通用 Section ===== */
+  section { position:relative; z-index:1; padding: 60px 20px; }
+
+  .section-title {
+    text-align:center; font-size: clamp(1.5rem, 5vw, 2.5rem);
+    margin-bottom:40px;
+    background: linear-gradient(90deg, var(--primary), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ===== 倒计时卡片 ===== */
+  .countdown-container {
+    display:flex; justify-content:center; gap:15px; flex-wrap:wrap;
+    max-width:700px; margin:0 auto;
+  }
+  .countdown-card {
+    background: linear-gradient(135deg, rgba(255,107,157,0.15), rgba(196,69,105,0.1));
+    border: 1px solid rgba(255,107,157,0.2);
+    border-radius:16px; padding:20px; min-width:100px; text-align:center;
+    backdrop-filter: blur(8px); transition: transform .3s, box-shadow .3s;
+  }
+  .countdown-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255,107,157,0.2);
+  }
+  .countdown-card .num { font-size: clamp(2rem,6vw,3rem); font-weight:bold; color:var(--gold); }
+  .countdown-card .label { font-size:.8rem; color:rgba(255,255,255,0.6); margin-top:5px; }
+
+  /* ===== 祝福卡片 ===== */
+  .wishes-grid {
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap:20px; max-width:900px; margin:0 auto;
+  }
+  .wish-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,107,157,0.15);
+    border-radius:20px; padding:30px; text-align:center;
+    transition: transform .3s, box-shadow .3s;
+    animation: fadeInUp .6s both;
+  }
+  .wish-card:nth-child(1) { animation-delay:.1s; }
+  .wish-card:nth-child(2) { animation-delay:.2s; }
+  .wish-card:nth-child(3) { animation-delay:.3s; }
+  .wish-card:nth-child(4) { animation-delay:.4s; }
+  .wish-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(255,107,157,0.15);
+  }
+  @keyframes fadeInUp {
+    from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)}
+  }
+  .wish-card .icon { font-size:3rem; margin-bottom:15px; }
+  .wish-card h3 { color:var(--gold); margin-bottom:10px; font-size:1.2rem; }
+  .wish-card p { color:rgba(255,255,255,0.7); line-height:1.8; font-size:.95rem; }
+
+  /* ===== 照片墙 ===== */
+  .gallery {
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap:15px; max-width:900px; margin:0 auto;
+  }
+  .gallery-item {
+    aspect-ratio: 1; border-radius:16px; overflow:hidden;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display:flex; align-items:center; justify-content:center;
+    font-size:3rem; cursor:pointer; transition: transform .3s;
+    position:relative;
+  }
+  .gallery-item:hover { transform: scale(1.05) rotate(2deg); }
+  .gallery-item::after {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+    opacity:0; transition:.3s;
+  }
+  .gallery-item:hover::after { opacity:1; }
+
+  /* ===== 许愿区 ===== */
+  .wish-zone {
+    max-width:600px; margin:0 auto; text-align:center;
+  }
+  .wish-input {
+    width:100%; padding:15px 20px; border-radius:50px;
+    border: 2px solid rgba(255,107,157,0.3);
+    background: rgba(255,255,255,0.05); color:var(--text);
+    font-size:1rem; outline:none; transition:.3s;
+  }
+  .wish-input:focus { border-color:var(--primary); box-shadow:0 0 20px rgba(255,107,157,0.2); }
+  .wish-input::placeholder { color:rgba(255,255,255,0.4); }
+  .wish-btn {
+    margin-top:15px; padding:12px 40px; border:none; border-radius:50px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color:#fff; font-size:1.1rem; font-weight:bold; cursor:pointer;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .wish-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(255,107,157,0.4);
+  }
+  .wish-list {
+    margin-top:30px; display:flex; flex-direction:column; gap:10px;
+  }
+  .wish-item {
+    background: rgba(255,107,157,0.1); border-radius:12px;
+    padding:12px 20px; text-align:left;
+    animation: fadeInUp .5s both; border-left: 3px solid var(--gold);
+  }
+
+  /* ===== 彩蛋按钮 ===== */
+  .egg-btn {
+    position:fixed; bottom:20px; right:20px; z-index:99;
+    width:60px; height:60px; border-radius:50%;
+    background: linear-gradient(135deg, var(--gold), #f0932b);
+    border:none; font-size:1.5rem; cursor:pointer;
+    box-shadow: 0 5px 20px rgba(249,202,36,0.4);
+    transition: transform .3s;
+    animation: eggWiggle 3s infinite;
+  }
+  .egg-btn:hover { transform: scale(1.2) rotate(20deg); }
+  @keyframes eggWiggle {
+    0%,100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  /* ===== 礼花效果 ===== */
+  .confetti {
+    position:fixed; top:-10px; z-index:999;
+    width:10px; height:10px; border-radius:2px;
+    animation: confettiFall linear forwards;
+    pointer-events:none;
+  }
+  @keyframes confettiFall {
+    to { transform: translateY(110vh) rotate(720deg); opacity:0; }
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    text-align:center; padding:40px 20px;
+    color:rgba(255,255,255,0.4); font-size:.9rem;
+    position:relative; z-index:1;
+    border-top:1px solid rgba(255,107,157,0.1);
+  }
+  footer a { color:var(--primary); text-decoration:none; }
+
+  /* ===== 响应式 ===== */
+  @media (max-width: 768px) {
+    .hamburger { display:block; }
+    .nav-links {
+      display:none; position:absolute; top:100%; left:0; width:100%;
+      background: rgba(26,26,46,0.95); flex-direction:column;
+      padding:10px 20px; gap:10px;
+    }
+    .nav-links.active { display:flex; }
+    .nav-links a { text-align:center; }
+    section { padding:40px 15px; }
+    .countdown-card { min-width:80px; padding:15px; }
+    .wish-zone { padding:0 10px; }
+    .egg-btn { width:50px; height:50px; font-size:1.2rem; bottom:15px; right:15px; }
+    .hero { padding-top:100px; }
+  }
+
+  @media (max-width: 480px) {
+    .countdown-container { gap:10px; }
+    .countdown-card { min-width:70px; padding:12px; }
+    .countdown-card .num { font-size:1.8rem; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1200px) {
+    .wishes-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* ===== 烟花画布 ===== */
+  #fireworksCanvas {
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    pointer-events:none; z-index:998;
+  }
+</style>
+</head>
+<body>
+
+<!-- 粒子背景 -->
+<canvas id="particles"></canvas>
+
+<!-- 导航 -->
+<nav>
+  <div class="nav-brand">🎂 Happy Birthday</div>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#hero">首页</a>
+    <a href="#countdown">倒计时</a>
+    <a href="#wishes">祝福</a>
+    <a href="#gallery">回忆</a>
+    <a href="#makeWish">许愿</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="cake-emoji">🎂</div>
+  <h1>生日快乐!</h1>
+  <p class="subtitle">✨ 愿你所有的梦想都能实现 ✨</p>
+  <div class="scroll-hint">👇 向下滑动 👇</div>
+</section>
+
+<!-- 倒计时 -->
+<section id="countdown">
+  <h2 class="section-title">⏰ 距离下一个生日</h2>
+  <div class="countdown-container" id="countdownBox">
+    <div class="countdown-card"><div class="num" id="cd-days">00</div><div class="label">天</div></div>
+    <div class="countdown-card"><div class="num" id="cd-hours">00</div><div class="label">时</div></div>
+    <div class="countdown-card"><div class="num" id="cd-mins">00</div><div class="label">分</div></div>
+    <div class="countdown-card"><div class="num" id="cd-secs">00</div><div class="label">秒</div></div>
+  </div>
+</section>
+
+<!-- 祝福语 -->
+<section id="wishes">
+  <h2 class="section-title">💝 送给你的祝福</h2>
+  <div class="wishes-grid">
+    <div class="wish-card">
+      <div class="icon">🌟</div>
+      <h3>前程似锦</h3>
+      <p>愿你在新的一岁里，事业蒸蒸日上，每一步都走向更精彩的未来！</p>
+    </div>
+    <div class="wish-card">
+      <div class="icon">💖</div>
+      <h3>幸福美满</h3>
+      <p>愿你被爱包围，身边永远有温暖的人，生活充满甜蜜与欢笑！</p>
+    </div>
+    <div class="wish-card">
+      <div class="icon">🌈</div>
+      <h3>健康平安</h3>
+      <p>愿你身体健康，平平安安，每一天都元气满满，活力四射！</p>
+    </div>
+    <div class="wish-card">
+      <div class="icon">🎁</div>
+      <h3>心想事成</h3>
+      <p>愿你许下的每一个愿望都能实现，新的一岁充满无限可能！</p>
+    </div>
+  </div>
+</section>
+
+<!-- 回忆墙 -->
+<section id="gallery">
+  <h2 class="section-title">📸 美好回忆</h2>
+  <div class="gallery">
+    <div class="gallery-item">🎈</div>
+    <div class="gallery-item">🎉</div>
+    <div class="gallery-item">🥳</div>
+    <div class="gallery-item">🎊</div>
+    <div class="gallery-item">🎁</div>
+    <div class="gallery-item">🍰</div>
+  </div>
+  <p style="text-align:center;color:rgba(255,255,255,0.4);margin-top:20px;font-size:.85rem;">
+    （可替换为真实照片：将 emoji 替换为 &lt;img&gt; 标签）
+  </p>
+</section>
+
+<!-- 许愿区 -->
+<section id="makeWish">
+  <h2 class="section-title">🕯️ 许个愿望吧</h2>
+  <div class="wish-zone">
+    <input type="text" class="wish-input" id="wishInput" placeholder="写下你的生日愿望..." maxlength="100">
+    <br>
+    <button class="wish-btn" onclick="addWish()">🕯️ 许愿</button>
+    <div class="wish-list" id="wishList"></div>
+  </div>
+</section>
+
+<!-- 彩蛋按钮 -->
+<button class="egg-btn" onclick="launchFireworks()" title="点我放烟花！">🎆</button>
+
+<!-- 烟花画布 -->
+<canvas id="fireworksCanvas"></canvas>
+
+<!-- Footer -->
+<footer>
+  <p> 生日快乐网站 @申情小宁萌</p>
+  <p style="margin-top:5px;">&nbsp;</p>
+</footer>
+
+<script>
+// ===== 粒子背景 =====
+const pCanvas = document.getElementById('particles');
+const pCtx = pCanvas.getContext('2d');
+let particles = [];
+
+function resizeP() {
+  pCanvas.width = window.innerWidth;
+  pCanvas.height = window.innerHeight;
+}
+resizeP();
+window.addEventListener('resize', resizeP);
+
+class Particle {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * pCanvas.width;
+    this.y = Math.random() * pCanvas.height;
+    this.size = Math.random() * 3 + 1;
+    this.speedX = (Math.random() - 0.5) * 0.5;
+    this.speedY = (Math.random() - 0.5) * 0.5;
+    this.opacity = Math.random() * 0.5 + 0.2;
+    this.color = ['#ff6b9d','#f9ca24','#c44569','#fff'][Math.floor(Math.random()*4)];
+  }
+  update() {
+    this.x += this.speedX; this.y += this.speedY;
+    if(this.x<0||this.x>pCanvas.width||this.y<0||this.y>pCanvas.height) this.reset();
+  }
+  draw() {
+    pCtx.beginPath();
+    pCtx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    pCtx.fillStyle = this.color;
+    pCtx.globalAlpha = this.opacity;
+    pCtx.fill();
+    pCtx.globalAlpha = 1;
+  }
+}
+
+for(let i=0;i<80;i++) particles.push(new Particle());
+
+function animateP() {
+  pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateP);
+}
+animateP();
+
+// ===== 倒计时 =====
+function updateCountdown() {
+  // 设置目标生日（可修改为任意日期）
+  const birthday = new Date();
+  birthday.setFullYear(birthday.getFullYear() + 1);
+  birthday.setHours(0,0,0,0);
+  
+  const now = new Date();
+  let diff = birthday - now;
+  if(diff < 0) {
+    birthday.setFullYear(birthday.getFullYear() + 1);
+    diff = birthday - now;
+  }
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ===== 许愿功能 =====
+function addWish() {
+  const input = document.getElementById('wishInput');
+  const text = input.value.trim();
+  if(!text) return;
+  
+  const list = document.getElementById('wishList');
+  const item = document.createElement('div');
+  item.className = 'wish-item';
+  item.textContent = '🕯️ ' + text;
+  list.prepend(item);
+  input.value = '';
+  
+  // 小彩花
+  createMiniConfetti();
+}
+
+// 回车提交
+document.getElementById('wishInput').addEventListener('keypress', e => {
+  if(e.key === 'Enter') addWish();
+});
+
+// ===== 菜单切换 =====
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('active');
+}
+
+// 点击链接关闭菜单
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('active');
+  });
+});
+
+// ===== 彩花效果 =====
+function createMiniConfetti() {
+  for(let i=0;i<20;i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.background = ['#ff6b9d','#f9ca24','#c44569','#6c5ce7','#00cec9','#fd79a8'][Math.floor(Math.random()*6)];
+    el.style.animationDuration = (Math.random()*2+1.5) + 's';
+    el.style.width = (Math.random()*8+5) + 'px';
+    el.style.height = (Math.random()*8+5) + 'px';
+    el.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 3000);
+  }
+}
+
+// ===== 烟花效果 =====
+const fCanvas = document.getElementById('fireworksCanvas');
+const fCtx = fCanvas.getContext('2d');
+let fw = fCanvas.width = window.innerWidth;
+let fh = fCanvas.height = window.innerHeight;
+window.addEventListener('resize', () => { fw=fCanvas.width=window.innerWidth; fh=fCanvas.height=window.innerHeight; });
+
+class Firework {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * fw;
+    this.y = fh;
+    this.targetY = Math.random() * fh * 0.5 + fh * 0.1;
+    this.speed = Math.random() * 3 + 4;
+    this.color = ['#ff6b9d','#f9ca24','#c44569','#6c5ce7','#00cec9','#fd79a8','#ffeaa7'][Math.floor(Math.random()*7)];
+    this.alive = true;
+    this.particles = [];
+  }
+  update() {
+    this.y -= this.speed;
+    if(this.y <= this.targetY) {
+      this.explode();
+      this.alive = false;
+    }
+  }
+  explode() {
+    for(let i=0;i<50;i++) {
+      const angle = (Math.PI * 2 / 50) * i;
+      const speed = Math.random() * 4 + 2;
+      this.particles.push({
+        x: this.x, y: this.y,
+        vx: Math.cos(angle)*speed,
+        vy: Math.sin(angle)*speed,
+        life: 1,
+        color: this.color,
+        size: Math.random()*3+1
+      });
+    }
+  }
+  draw() {
+    if(this.alive) {
+      fCtx.beginPath();
+      fCtx.arc(this.x, this.y, 3, 0, Math.PI*2);
+      fCtx.fillStyle = this.color;
+      fCtx.fill();
+    }
+    this.particles.forEach((p, i) => {
+      p.x += p.vx; p.y += p.vy;
+      p.vy += 0.05; p.life -= 0.015;
+      if(p.life <= 0) { this.particles.splice(i,1); return; }
+      fCtx.beginPath();
+      fCtx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+      fCtx.fillStyle = p.color;
+      fCtx.globalAlpha = p.life;
+      fCtx.fill();
+      fCtx.globalAlpha = 1;
+    });
+  }
+}
+
+let fireworks = [];
+function launchFireworks() {
+  for(let i=0;i<5;i++) {
+    setTimeout(()=> fireworks.push(new Firework()), i*200);
+  }
+  // 持续添加
+  let count = 0;
+  const interval = setInterval(()=> {
+    fireworks.push(new Firework());
+    count++;
+    if(count > 15) clearInterval(interval);
+  }, 400);
+}
+
+function animateFW() {
+  fCtx.clearRect(0,0,fw,fh);
+  fireworks = fireworks.filter(f => f.alive || f.particles.length > 0);
+  fireworks.forEach(f => { f.update(); f.draw(); });
+  requestAnimationFrame(animateFW);
+}
+animateFW();
+
+// ===== 页面加载动画 =====
+window.addEventListener('load', () => {
+  setTimeout(() => createMiniConfetti(), 500);
+});
+
+// ===== 平滑滚动 =====
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+});
+</script>
+</body>
+</html>
