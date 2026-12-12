@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🎂 李瑾萱，生日快乐 🎉</title>
+<title>🎂 姐姐，生日快乐 🎉</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
 
@@ -208,6 +208,21 @@
     50% { transform: rotate(5deg); }
   }
 
+  /* ===== 背景音乐按钮 ===== */
+  .music-btn {
+    position:fixed; bottom:20px; left:20px; z-index:99;
+    width:60px; height:60px; border-radius:50%;
+    background: linear-gradient(135deg, var(--primary), #6c5ce7);
+    border:none; font-size:1.5rem; cursor:pointer;
+    box-shadow: 0 5px 20px rgba(255,107,157,0.4);
+    transition: transform .3s;
+  }
+  .music-btn:hover { transform: scale(1.15); }
+  .music-btn.playing { animation: musicSpin 4s linear infinite; }
+  @keyframes musicSpin {
+    to { transform: rotate(360deg); }
+  }
+
   /* ===== 礼花效果 ===== */
   .confetti {
     position:fixed; top:-10px; z-index:999;
@@ -241,7 +256,9 @@
     section { padding:40px 15px; }
     .countdown-card { min-width:80px; padding:15px; }
     .wish-zone { padding:0 10px; }
-    .egg-btn { width:50px; height:50px; font-size:1.2rem; bottom:15px; right:15px; }
+    .egg-btn, .music-btn { width:50px; height:50px; font-size:1.2rem; bottom:15px; }
+    .egg-btn { right:15px; }
+    .music-btn { left:15px; }
     .hero { padding-top:100px; }
   }
 
@@ -270,7 +287,7 @@
 
 <!-- 导航 -->
 <nav>
-  <div class="nav-brand">🎂 李瑾萱的生日</div>
+  <div class="nav-brand">🎂 姐姐的生日</div>
   <button class="hamburger" onclick="toggleMenu()">☰</button>
   <div class="nav-links" id="navLinks">
     <a href="#hero">首页</a>
@@ -284,52 +301,53 @@
 <!-- Hero -->
 <section class="hero" id="hero">
   <div class="cake-emoji">🎂</div>
-  <h1>李瑾萱，生日快乐!</h1>
-  <p class="subtitle">✨ 11月10日 · 愿你所有的梦想都能实现 ✨</p>
+  <h1>姐姐，生日快乐!</h1>
+  <p class="subtitle">✨ 农历十一月初四 · 愿你所有的梦想都能实现 ✨</p>
   <div class="scroll-hint">👇 向下滑动 👇</div>
 </section>
 
 <!-- 倒计时 -->
 <section id="countdown">
-  <h2 class="section-title">⏰ 距离李瑾萱的下一个生日</h2>
+  <h2 class="section-title" id="countdownTitle">⏰ 距离姐姐的下一个生日</h2>
   <div class="countdown-container" id="countdownBox">
     <div class="countdown-card"><div class="num" id="cd-days">00</div><div class="label">天</div></div>
     <div class="countdown-card"><div class="num" id="cd-hours">00</div><div class="label">时</div></div>
     <div class="countdown-card"><div class="num" id="cd-mins">00</div><div class="label">分</div></div>
     <div class="countdown-card"><div class="num" id="cd-secs">00</div><div class="label">秒</div></div>
   </div>
+  <div id="birthdayMsg" style="display:none; text-align:center; font-size:clamp(1.4rem,4vw,2rem); color:var(--gold); font-weight:bold; padding:20px;"></div>
 </section>
 
 <!-- 祝福语 -->
 <section id="wishes">
-  <h2 class="section-title">💝 送给你的祝福</h2>
+  <h2 class="section-title">💝 送给姐姐的祝福</h2>
   <div class="wishes-grid">
     <div class="wish-card">
       <div class="icon">🌟</div>
       <h3>前程似锦</h3>
-      <p>愿李瑾萱在新的一岁里，事业蒸蒸日上，每一步都走向更精彩的未来！</p>
+      <p>愿姐姐在新的一岁里，事业蒸蒸日上，每一步都走向更精彩的未来！</p>
     </div>
     <div class="wish-card">
       <div class="icon">💖</div>
       <h3>幸福美满</h3>
-      <p>愿李瑾萱被爱包围，身边永远有温暖的人，生活充满甜蜜与欢笑！</p>
+      <p>愿姐姐被爱包围，身边永远有温暖的人，生活充满甜蜜与欢笑！</p>
     </div>
     <div class="wish-card">
       <div class="icon">🌈</div>
       <h3>健康平安</h3>
-      <p>愿李瑾萱身体健康，平平安安，每一天都元气满满，活力四射！</p>
+      <p>愿姐姐身体健康，平平安安，每一天都元气满满，活力四射！</p>
     </div>
     <div class="wish-card">
       <div class="icon">🎁</div>
       <h3>心想事成</h3>
-      <p>愿李瑾萱许下的每一个愿望都能实现，新的一岁充满无限可能！</p>
+      <p>愿姐姐许下的每一个愿望都能实现，新的一岁充满无限可能！</p>
     </div>
   </div>
 </section>
 
 <!-- 回忆墙 -->
 <section id="gallery">
-  <h2 class="section-title">📸 美好回忆</h2>
+  <h2 class="section-title"></h2>
   <div class="gallery">
     <div class="gallery-item">🎈</div>
     <div class="gallery-item">🎉</div>
@@ -339,7 +357,7 @@
     <div class="gallery-item">🍰</div>
   </div>
   <p style="text-align:center;color:rgba(255,255,255,0.4);margin-top:20px;font-size:.85rem;">
-    （可替换为真实照片：将 emoji 替换为 &lt;img&gt; 标签）
+    
   </p>
 </section>
 
@@ -357,6 +375,9 @@
 <!-- 彩蛋按钮 -->
 <button class="egg-btn" onclick="launchFireworks()" title="点我放烟花！">🎆</button>
 
+<!-- 背景音乐按钮 -->
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="播放/暂停背景音乐">🎵</button>
+
 <!-- 烟花画布 -->
 <canvas id="fireworksCanvas"></canvas>
 
@@ -365,6 +386,9 @@
   <p> 生日快乐网站 @申情小宁萌</p>
   <p style="margin-top:5px;">&nbsp;</p>
 </footer>
+
+<!-- 背景音乐 -->
+<audio id="bgm" loop preload="auto" src="birthday.mp3"></audio>
 
 <script>
 // ===== 粒子背景 =====
@@ -416,14 +440,56 @@ function animateP() {
 animateP();
 
 // ===== 倒计时 =====
+// 姐姐的生日：农历（阴历）十一月初四。
+// 农历日期每年对应的公历日期不同，这里逐年列出（month 从 0 开始，11 = 12 月）。
+// 数据来源：香港天文台公历农历对照表。表格用完后再补新年份即可。
+const LUNAR_BIRTHDAYS = [
+  [2026, 11, 12], // 2026-12-12
+  [2027, 11,  1], // 2027-12-01
+  [2028, 11, 19], // 2028-12-19
+  [2029, 11,  8], // 2029-12-08
+  [2030, 10, 28], // 2030-11-28
+  [2031, 11, 17], // 2031-12-17
+];
+
 function updateCountdown() {
-  // 李瑾萱的生日：11月10日（月份从0开始，10 = 11月）
   const now = new Date();
-  const birthday = new Date(now.getFullYear(), 10, 10, 0, 0, 0);
-  if(birthday - now < 0) {
-    birthday.setFullYear(birthday.getFullYear() + 1);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+
+  // 找下一个生日（含今天）
+  let target = null;
+  for (const [y, m, d] of LUNAR_BIRTHDAYS) {
+    const b = new Date(y, m, d, 0, 0, 0);
+    if (b.getTime() >= today.getTime()) { target = b; break; }
   }
-  let diff = birthday - now;
+
+  const box = document.getElementById('countdownBox');
+  const msg = document.getElementById('birthdayMsg');
+  const title = document.getElementById('countdownTitle');
+
+  // 表格里的年份都用完了
+  if (!target) {
+    box.style.display = 'none';
+    msg.style.display = 'block';
+    msg.textContent = '🎂 生日日期表需要更新啦～';
+    return;
+  }
+
+  // 今天就是姐姐的生日
+  if (target.getTime() === today.getTime()) {
+    box.style.display = 'none';
+    msg.style.display = 'block';
+    msg.textContent = '🎂 今天就是姐姐的生日！生日快乐！🎉';
+    title.textContent = '🎂 今天是姐姐的生日';
+    return;
+  }
+
+  // 正常倒计时
+  box.style.display = 'flex';
+  msg.style.display = 'none';
+  title.textContent = '⏰ 距离姐姐的下一个生日';
+
+  let diff = target - now;
   const days = Math.floor(diff / 86400000);
   const hours = Math.floor((diff % 86400000) / 3600000);
   const mins = Math.floor((diff % 3600000) / 60000);
@@ -575,6 +641,29 @@ animateFW();
 window.addEventListener('load', () => {
   setTimeout(() => createMiniConfetti(), 500);
 });
+
+// ===== 背景音乐 =====
+const bgm = document.getElementById('bgm');
+const musicBtn = document.getElementById('musicBtn');
+let musicPlaying = false;
+
+function setMusicUI(playing) {
+  musicPlaying = playing;
+  musicBtn.classList.toggle('playing', playing);
+  musicBtn.textContent = playing ? '🎶' : '🎵';
+}
+
+function toggleMusic() {
+  if (musicPlaying) {
+    bgm.pause();
+    setMusicUI(false);
+  } else {
+    bgm.play().then(() => setMusicUI(true)).catch(() => setMusicUI(false));
+  }
+}
+
+// 尝试自动播放（浏览器可能拦截，可点左下角 🎵 按钮手动播放）
+bgm.play().then(() => setMusicUI(true)).catch(() => setMusicUI(false));
 
 // ===== 平滑滚动 =====
 document.querySelectorAll('a[href^="#"]').forEach(a => {
